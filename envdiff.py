@@ -47,7 +47,7 @@ def main(argv=None):
             a = parse(f.read())
         with open(args.other, encoding="utf-8-sig") as f:
             b = parse(f.read())
-    except OSError as e:
+    except (OSError, UnicodeDecodeError) as e:
         print(f"envdiff: {e}", file=sys.stderr)
         return 2
     keep = lambda k: not any(fnmatch.fnmatchcase(k, g) for g in args.ignore)

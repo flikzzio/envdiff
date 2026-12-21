@@ -52,6 +52,9 @@ class CliTests(unittest.TestCase):
         self.assertEqual(self.run_cli("A=1\n", "A=1\nB=1\n", "--no-extra"), 0)
         self.assertEqual(envdiff.main(["nope1", "nope2"]), 2)
 
+    def test_undecodable_file_is_error(self):
+        self.assertEqual(self.run_cli("A=\xe9\n", "A=1\n", enc="latin-1"), 2)
+
 
 if __name__ == "__main__":
     unittest.main()
