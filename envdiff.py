@@ -4,7 +4,7 @@ import fnmatch
 import re
 import sys
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"
 LINE = re.compile(r"^\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_.]*)\s*=\s*(.*)$")
 
 

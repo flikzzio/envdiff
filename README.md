@@ -33,7 +33,7 @@ Exit codes: `0` identical keys, `1` differences found, `2` file error. Values ar
 
 ```yaml
 - repo: https://github.com/flikzzio/envdiff
-  rev: v0.1.1
+  rev: v0.1.2
   hooks:
     - id: envdiff
       args: [.env.example, .env]
