@@ -1,0 +1,60 @@
+"""envdiff: compare keys between two .env files."""
+import argparse
+import re
+import sys
+
+__version__ = "0.1.0"
+LINE = re.compile(r"^\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_.]*)\s*=\s*(.*)$")
+
+
+def parse(text):
+    """Return {key: value} from dotenv text. Later duplicates win."""
+    env = {}
+    for raw in text.splitlines():
+        m = LINE.match(raw)
+        if not m:
+            continue
+        key, val = m.group(1), m.group(2).strip()
+        if val[:1] and val[0] in "\"'" and val.count(val[0]) >= 2:
+            val = val[1:val.index(val[0], 1)]
+        else:
+            val = re.split(r"\s+#", val, maxsplit=1)[0].strip()
+        env[key] = val
+    return env
+
+
+def diff(a, b, check_empty=False):
+    """Compare two env dicts. Returns (missing_in_b, extra_in_b, empty_in_b)."""
+    missing = sorted(set(a) - set(b))
+    extra = sorted(set(b) - set(a))
+    empty = sorted(k for k in b if k in a and a[k] and not b[k]) if check_empty else []
+    return missing, extra, empty
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(prog="envdiff", description="Compare keys between two .env files.")
+    p.add_argument("base", help="reference file, e.g. .env.example")
+    p.add_argument("other", help="file to check, e.g. .env")
+    p.add_argument("--empty", action="store_true", help="also flag keys set in base but empty in other")
+    p.add_argument("--no-extra", action="store_true", help="do not fail on keys only in other")
+    p.add_argument("--version", action="version", version=__version__)
+    args = p.parse_args(argv)
+    try:
+        with open(args.base, encoding="utf-8") as f:
+            a = parse(f.read())
+        with open(args.other, encoding="utf-8") as f:
+            b = parse(f.read())
+    except OSError as e:
+        print(f"envdiff: {e}", file=sys.stderr)
+        return 2
+    missing, extra, empty = diff(a, b, args.empty)
+    if args.no_extra:
+        extra = []
+    for label, keys in (("missing", missing), ("extra", extra), ("empty", empty)):
+        for k in keys:
+            print(f"{label}: {k}")
+    return 1 if (missing or extra or empty) else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
