@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="312" viewBox="0 0 560 312" role="img" aria-labelledby="t">
+<title id="t">envdiff reports a missing and an extra key with exit code 1, then exits 0 after the keys are fixed</title>
+<style>
+text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:15px;white-space:pre}
+.a{animation-duration:10s;animation-iteration-count:infinite;animation-timing-function:linear}
+.s{animation-timing-function:step-end}
+.l0{animation-name:k0}@keyframes k0{0%{opacity:0}2%,100%{opacity:1}}
+.c0{animation-name:m0}@keyframes m0{0%,4%{transform:translateX(0);animation-timing-function:steps(25,end)}16%,100%{transform:translateX(225px)}}
+.u0{animation-name:u0}@keyframes u0{0%{opacity:0}2%{opacity:1}18%,100%{opacity:0}}
+.l1{animation-name:k1}@keyframes k1{0%{opacity:0}19%,100%{opacity:1}}
+.l2{animation-name:k2}@keyframes k2{0%{opacity:0}19%,100%{opacity:1}}
+.l3{animation-name:k3}@keyframes k3{0%{opacity:0}23%,100%{opacity:1}}
+.c3{animation-name:m3}@keyframes m3{0%,25%{transform:translateX(0);animation-timing-function:steps(7,end)}29%,100%{transform:translateX(63px)}}
+.u3{animation-name:u3}@keyframes u3{0%{opacity:0}23%{opacity:1}31%,100%{opacity:0}}
+.l4{animation-name:k4}@keyframes k4{0%{opacity:0}31%,100%{opacity:1}}
+.l5{animation-name:k5}@keyframes k5{0%{opacity:0}36%,100%{opacity:1}}
+.c5{animation-name:m5}@keyframes m5{0%,38%{transform:translateX(0);animation-timing-function:steps(43,end)}47%,100%{transform:translateX(387px)}}
+.u5{animation-name:u5}@keyframes u5{0%{opacity:0}36%{opacity:1}49%,100%{opacity:0}}
+.l6{animation-name:k6}@keyframes k6{0%{opacity:0}49%,100%{opacity:1}}
+.c6{animation-name:m6}@keyframes m6{0%,51%{transform:translateX(0);animation-timing-function:steps(46,end)}67%,100%{transform:translateX(414px)}}
+.u6{animation-name:u6}@keyframes u6{0%{opacity:0}49%{opacity:1}69%,100%{opacity:0}}
+.l7{animation-name:k7}@keyframes k7{0%{opacity:0}71%,100%{opacity:1}}
+.c7{animation-name:m7}@keyframes m7{0%,73%{transform:translateX(0);animation-timing-function:steps(7,end)}77%,100%{transform:translateX(63px)}}
+.u7{animation-name:u7}@keyframes u7{0%{opacity:0}71%{opacity:1}79%,100%{opacity:0}}
+.l8{animation-name:k8}@keyframes k8{0%{opacity:0}79%,100%{opacity:1}}
+.l9{animation-name:k9}@keyframes k9{0%{opacity:0}82%,100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.a{animation:none}}
+</style>
+<rect x="0.5" y="0.5" width="559" height="311" rx="10" fill="#0d1117"/>
+<circle cx="22" cy="20" r="6" fill="#ff5f57"/><circle cx="42" cy="20" r="6" fill="#febc2e"/><circle cx="62" cy="20" r="6" fill="#28c840"/>
+<text x="280" y="25" fill="#8b949e" text-anchor="middle">envdiff</text>
+<path d="M1 39.5H559" stroke="#30363d"/>
+<g class="a s l0">
+  <text x="24" y="66" fill="#3fb950">$</text>
+  <text x="42" y="66" fill="#e6edf3" textLength="225">envdiff .env.example .env</text>
+  <g class="a c0" style="transform:translateX(225px)">
+    <rect x="42" y="50" width="516" height="22" fill="#0d1117"/>
+    <rect class="a s u0" x="42" y="52" width="8" height="18" fill="#e6edf3" opacity="0"/>
+  </g>
+</g>
+<text class="a s l1" x="24" y="90" fill="#ff7b72" textLength="234">missing: STRIPE_SECRET_KEY</text>
+<text class="a s l2" x="24" y="114" fill="#e3b341" textLength="162">extra: OLD_API_KEY</text>
+<g class="a s l3">
+  <text x="24" y="138" fill="#3fb950">$</text>
+  <text x="42" y="138" fill="#e6edf3" textLength="63">echo $?</text>
+  <g class="a c3" style="transform:translateX(63px)">
+    <rect x="42" y="122" width="516" height="22" fill="#0d1117"/>
+    <rect class="a s u3" x="42" y="124" width="8" height="18" fill="#e6edf3" opacity="0"/>
+  </g>
+</g>
+<text class="a s l4" x="24" y="162" fill="#e6edf3" textLength="9">1</text>
+<g class="a s l5">
+  <text x="24" y="186" fill="#3fb950">$</text>
+  <text x="42" y="186" fill="#8b949e" textLength="387"># add the missing key, remove the extra one</text>
+  <g class="a c5" style="transform:translateX(387px)">
+    <rect x="42" y="170" width="516" height="22" fill="#0d1117"/>
+    <rect class="a s u5" x="42" y="172" width="8" height="18" fill="#e6edf3" opacity="0"/>
+  </g>
+</g>
+<g class="a s l6">
+  <text x="24" y="210" fill="#3fb950">$</text>
+  <text x="42" y="210" fill="#e6edf3" textLength="414">envdiff --empty -i 'DEBUG_*' .env.example .env</text>
+  <g class="a c6" style="transform:translateX(414px)">
+    <rect x="42" y="194" width="516" height="22" fill="#0d1117"/>
+    <rect class="a s u6" x="42" y="196" width="8" height="18" fill="#e6edf3" opacity="0"/>
+  </g>
+</g>
+<g class="a s l7">
+  <text x="24" y="234" fill="#3fb950">$</text>
+  <text x="42" y="234" fill="#e6edf3" textLength="63">echo $?</text>
+  <g class="a c7" style="transform:translateX(63px)">
+    <rect x="42" y="218" width="516" height="22" fill="#0d1117"/>
+    <rect class="a s u7" x="42" y="220" width="8" height="18" fill="#e6edf3" opacity="0"/>
+  </g>
+</g>
+<text class="a s l8" x="24" y="258" fill="#3fb950" textLength="9">0</text>
+<text class="a s l9" x="24" y="282" fill="#8b949e" textLength="360"># no drift, and values are never printed</text>
+<rect x="0.5" y="0.5" width="559" height="311" rx="10" fill="none" stroke="#30363d"/>
+</svg>
