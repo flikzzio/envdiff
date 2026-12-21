@@ -1,0 +1,7 @@
+- id: envdiff
+  name: envdiff
+  description: Compare keys between two .env files
+  language: python
+  entry: envdiff
+  files: '(^|/)\.env'
+  pass_filenames: false

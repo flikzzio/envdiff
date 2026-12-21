@@ -1,9 +1,10 @@
 """envdiff: compare keys between two .env files."""
 import argparse
+import fnmatch
 import re
 import sys
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 LINE = re.compile(r"^\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_.]*)\s*=\s*(.*)$")
 
 
@@ -18,7 +19,7 @@ def parse(text):
         if val[:1] and val[0] in "\"'" and val.count(val[0]) >= 2:
             val = val[1:val.index(val[0], 1)]
         else:
-            val = re.split(r"\s+#", val, maxsplit=1)[0].strip()
+            val = re.split(r"(?:^|\s)#", val, maxsplit=1)[0].strip()
         env[key] = val
     return env
 
@@ -37,16 +38,21 @@ def main(argv=None):
     p.add_argument("other", help="file to check, e.g. .env")
     p.add_argument("--empty", action="store_true", help="also flag keys set in base but empty in other")
     p.add_argument("--no-extra", action="store_true", help="do not fail on keys only in other")
+    p.add_argument("-i", "--ignore", action="append", default=[], metavar="GLOB",
+                   help="ignore keys matching this glob (repeatable)")
     p.add_argument("--version", action="version", version=__version__)
     args = p.parse_args(argv)
     try:
-        with open(args.base, encoding="utf-8") as f:
+        with open(args.base, encoding="utf-8-sig") as f:
             a = parse(f.read())
-        with open(args.other, encoding="utf-8") as f:
+        with open(args.other, encoding="utf-8-sig") as f:
             b = parse(f.read())
     except OSError as e:
         print(f"envdiff: {e}", file=sys.stderr)
         return 2
+    keep = lambda k: not any(fnmatch.fnmatchcase(k, g) for g in args.ignore)
+    a = {k: v for k, v in a.items() if keep(k)}
+    b = {k: v for k, v in b.items() if keep(k)}
     missing, extra, empty = diff(a, b, args.empty)
     if args.no_extra:
         extra = []

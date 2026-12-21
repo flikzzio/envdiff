@@ -17,6 +17,11 @@ class ParseTests(unittest.TestCase):
         self.assertEqual(env, {"A": "x # y", "B": "v", "C": "q"})
 
 
+class FixTests(unittest.TestCase):
+    def test_hash_value_is_comment(self):
+        self.assertEqual(envdiff.parse("KEY= # comment\nB=#x\nC=a#b\n"), {"KEY": "", "B": "", "C": "a#b"})
+
+
 class DiffTests(unittest.TestCase):
     def test_diff(self):
         a = {"A": "1", "B": "2", "C": "3"}
@@ -26,13 +31,20 @@ class DiffTests(unittest.TestCase):
 
 
 class CliTests(unittest.TestCase):
-    def run_cli(self, base, other, *flags):
+    def run_cli(self, base, other, *flags, enc="utf-8"):
         with tempfile.TemporaryDirectory() as d:
             pa, pb = os.path.join(d, "a"), os.path.join(d, "b")
             for p, t in ((pa, base), (pb, other)):
-                with open(p, "w", encoding="utf-8") as f:
+                with open(p, "w", encoding=enc) as f:
                     f.write(t)
             return envdiff.main([pa, pb, *flags])
+
+    def test_bom(self):
+        self.assertEqual(self.run_cli("A=1\n", "A=1\n", enc="utf-8-sig"), 0)
+
+    def test_ignore(self):
+        self.assertEqual(self.run_cli("A=1\nDEBUG_X=1\n", "A=1\nTMP_Y=2\n"), 1)
+        self.assertEqual(self.run_cli("A=1\nDEBUG_X=1\n", "A=1\nTMP_Y=2\n", "-i", "DEBUG_*", "--ignore", "TMP_*"), 0)
 
     def test_exit_codes(self):
         self.assertEqual(self.run_cli("A=1\n", "A=2\n"), 0)

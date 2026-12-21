@@ -25,8 +25,19 @@ extra: OLD_API_KEY
 - `extra`: key is only in the second file.
 - `--empty`: also flag keys that have a value in the first file but are empty in the second.
 - `--no-extra`: ignore keys that only exist in the second file.
+- `-i GLOB`, `--ignore GLOB`: skip keys matching a glob such as `DEBUG_*`. Repeatable.
 
 Exit codes: `0` identical keys, `1` differences found, `2` file error. Values are never printed, so it is safe for CI logs.
+
+## pre-commit
+
+```yaml
+- repo: https://github.com/flikzzio/envdiff
+  rev: v0.1.1
+  hooks:
+    - id: envdiff
+      args: [.env.example, .env]
+```
 
 ## Contributing
 

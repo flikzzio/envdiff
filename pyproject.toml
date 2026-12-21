@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "envdiff"
-version = "0.1.0"
+version = "0.1.1"
 description = "Compare keys between .env and .env.example files; fails in CI when they drift."
 readme = "README.md"
 license = { text = "MIT" }
