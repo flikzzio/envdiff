@@ -4,16 +4,25 @@ import fnmatch
 import re
 import sys
 
-__version__ = "0.1.2"
-LINE = re.compile(r"^\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_.]*)\s*=\s*(.*)$")
+__version__ = "0.1.3"
+LINE = re.compile(r"^\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_.-]*)\s*=\s*(.*)$")
 
 
-def parse(text):
-    """Return {key: value} from dotenv text. Later duplicates win."""
+def parse(text, source="<input>"):
+    """Return {key: value} from dotenv text. Later duplicates win.
+
+    A non-empty, non-comment line that is not KEY=VALUE is skipped with a
+    warning on stderr naming the source and line number. The line content is
+    not printed, because it may contain a secret.
+    """
     env = {}
-    for raw in text.splitlines():
+    for lineno, raw in enumerate(text.splitlines(), 1):
         m = LINE.match(raw)
         if not m:
+            stripped = raw.strip()
+            if stripped and not stripped.startswith("#"):
+                print(f"envdiff: warning: {source}:{lineno}: skipped line that is not KEY=VALUE",
+                      file=sys.stderr)
             continue
         key, val = m.group(1), m.group(2).strip()
         if val[:1] and val[0] in "\"'" and val.count(val[0]) >= 2:
@@ -44,9 +53,9 @@ def main(argv=None):
     args = p.parse_args(argv)
     try:
         with open(args.base, encoding="utf-8-sig") as f:
-            a = parse(f.read())
+            a = parse(f.read(), args.base)
         with open(args.other, encoding="utf-8-sig") as f:
-            b = parse(f.read())
+            b = parse(f.read(), args.other)
     except (OSError, UnicodeDecodeError) as e:
         print(f"envdiff: {e}", file=sys.stderr)
         return 2

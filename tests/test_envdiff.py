@@ -1,3 +1,5 @@
+import contextlib
+import io
 import os
 import sys
 import tempfile
@@ -11,6 +13,45 @@ class ParseTests(unittest.TestCase):
     def test_basic(self):
         env = envdiff.parse("A=1\n# c\nexport B = two\n\nC=\n")
         self.assertEqual(env, {"A": "1", "B": "two", "C": ""})
+
+    def test_hyphenated_keys(self):
+        env = envdiff.parse("my-key=1\nexport API-TOKEN=abc\nplain_key=2\n")
+        self.assertEqual(env, {"my-key": "1", "API-TOKEN": "abc", "plain_key": "2"})
+
+    def test_skipped_line_warns_with_location_and_no_content(self):
+        text = "A=1\n\n# comment\nnot a key value\nB=2\n"
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            env = envdiff.parse(text, source="test.env")
+        self.assertEqual(env, {"A": "1", "B": "2"})
+        self.assertIn("test.env:4:", err.getvalue())
+        self.assertNotIn("not a key value", err.getvalue())
+
+    def test_blank_and_comment_lines_do_not_warn(self):
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            envdiff.parse("\n   \n# only a comment\n  # indented comment\n")
+        self.assertEqual(err.getvalue(), "")
+
+    def test_invalid_key_start_warns(self):
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            env = envdiff.parse("1BAD=x\nOK=y\n", source="x.env")
+        self.assertEqual(env, {"OK": "y"})
+        self.assertIn("x.env:1:", err.getvalue())
+
+    def test_cli_warning_names_file_on_stderr(self):
+        with tempfile.TemporaryDirectory() as d:
+            pa, pb = os.path.join(d, "a.env"), os.path.join(d, "b.env")
+            with open(pa, "w") as f:
+                f.write("A=1\nthis is malformed\n")
+            with open(pb, "w") as f:
+                f.write("A=1\n")
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err):
+                code = envdiff.main([pa, pb])
+        self.assertEqual(code, 0)
+        self.assertIn("a.env:2:", err.getvalue())
 
     def test_quotes_and_comments(self):
         env = envdiff.parse('A="x # y"\nB=v # note\nC=\'q\'\n')
