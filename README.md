@@ -29,7 +29,7 @@ envdiff .env.example .env
 Or drop the single file into your project:
 
 ```sh
-curl -O https://raw.githubusercontent.com/flikzzio/envdiff/v0.1.3/envdiff.py
+curl -O https://raw.githubusercontent.com/flikzzio/envdiff/v0.2.0/envdiff.py
 python envdiff.py .env.example .env
 ```
 
@@ -101,7 +101,7 @@ Warnings go to stderr with the file and line number, never the line or its value
 In a GitHub Actions job, compare two committed files (here `.env.ci` stands for your CI config):
 
 ```yaml
-- run: pip install git+https://github.com/flikzzio/envdiff@v0.1.3
+- run: pip install git+https://github.com/flikzzio/envdiff@v0.2.0
 - run: envdiff .env.example .env.ci
 ```
 
@@ -109,7 +109,7 @@ As a [pre-commit](https://pre-commit.com) hook:
 
 ```yaml
 - repo: https://github.com/flikzzio/envdiff
-  rev: v0.1.3
+  rev: v0.2.0
   hooks:
     - id: envdiff
       args: [.env.example, .env]
