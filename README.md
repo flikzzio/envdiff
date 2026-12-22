@@ -4,10 +4,10 @@ Catch missing and extra keys between `.env` files before your app does, without 
 
 [![CI](https://img.shields.io/github/actions/workflow/status/flikzzio/envdiff/ci.yml?branch=main&label=CI)](https://github.com/flikzzio/envdiff/actions/workflows/ci.yml)
 [![Latest release](https://img.shields.io/github/v/release/flikzzio/envdiff)](https://github.com/flikzzio/envdiff/releases/latest)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)](pyproject.toml)
-[![MIT License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)](https://github.com/flikzzio/envdiff/blob/main/pyproject.toml)
+[![MIT License](https://img.shields.io/badge/license-MIT-green)](https://github.com/flikzzio/envdiff/blob/main/LICENSE)
 
-![Terminal demo: envdiff reports a missing and an extra key and exits 1, then exits 0 once the keys are fixed](assets/demo.svg)
+![Terminal demo: envdiff reports a missing and an extra key and exits 1, then exits 0 once the keys are fixed](https://raw.githubusercontent.com/flikzzio/envdiff/v0.2.1/assets/demo.svg)
 
 A single Python file with no dependencies.
 
@@ -16,20 +16,20 @@ A single Python file with no dependencies.
 Run it once without installing:
 
 ```sh
-uvx --from git+https://github.com/flikzzio/envdiff envdiff .env.example .env
+uvx envdiff .env.example .env
 ```
 
 Install it:
 
 ```sh
-pip install git+https://github.com/flikzzio/envdiff
+pip install envdiff
 envdiff .env.example .env
 ```
 
 Or drop the single file into your project:
 
 ```sh
-curl -O https://raw.githubusercontent.com/flikzzio/envdiff/v0.2.0/envdiff.py
+curl -O https://raw.githubusercontent.com/flikzzio/envdiff/v0.2.1/envdiff.py
 python envdiff.py .env.example .env
 ```
 
@@ -101,7 +101,7 @@ Warnings go to stderr with the file and line number, never the line or its value
 In a GitHub Actions job, compare two committed files (here `.env.ci` stands for your CI config):
 
 ```yaml
-- run: pip install git+https://github.com/flikzzio/envdiff@v0.2.0
+- run: pip install git+https://github.com/flikzzio/envdiff@v0.2.1
 - run: envdiff .env.example .env.ci
 ```
 
@@ -109,7 +109,7 @@ As a [pre-commit](https://pre-commit.com) hook:
 
 ```yaml
 - repo: https://github.com/flikzzio/envdiff
-  rev: v0.2.0
+  rev: v0.2.1
   hooks:
     - id: envdiff
       args: [.env.example, .env]
@@ -133,4 +133,4 @@ python -m unittest discover -s tests
 
 ## License
 
-[MIT](LICENSE)
+[MIT](https://github.com/flikzzio/envdiff/blob/main/LICENSE)

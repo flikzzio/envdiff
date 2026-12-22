@@ -5,7 +5,7 @@ import json
 import re
 import sys
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"
 ASSIGNMENT = re.compile(r"^\s*(?:export\s+)?([^=\s][^=]*?)\s*=\s*(.*)$")
 KEY = re.compile(r"[A-Za-z_][A-Za-z0-9_.-]*")
 # Matched against the whole text, so a quoted value may span several lines.
