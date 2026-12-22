@@ -7,7 +7,7 @@ Catch missing and extra keys between `.env` files before your app does, without 
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)](https://github.com/flikzzio/envdiff/blob/main/pyproject.toml)
 [![MIT License](https://img.shields.io/badge/license-MIT-green)](https://github.com/flikzzio/envdiff/blob/main/LICENSE)
 
-![Terminal demo: envdiff reports a missing and an extra key and exits 1, then exits 0 once the keys are fixed](https://raw.githubusercontent.com/flikzzio/envdiff/v0.2.1/assets/demo.svg)
+![Terminal demo: envdiff reports a missing and an extra key and exits 1, then exits 0 once the keys are fixed](https://raw.githubusercontent.com/flikzzio/envdiff/v0.2.2/assets/demo.svg)
 
 A single Python file with no dependencies.
 
@@ -16,20 +16,20 @@ A single Python file with no dependencies.
 Run it once without installing:
 
 ```sh
-uvx envdiff .env.example .env
+uvx --from envdiff-keys envdiff .env.example .env
 ```
 
-Install it:
+Install it (the PyPI package is `envdiff-keys`; the command is `envdiff`):
 
 ```sh
-pip install envdiff
+pip install envdiff-keys
 envdiff .env.example .env
 ```
 
 Or drop the single file into your project:
 
 ```sh
-curl -O https://raw.githubusercontent.com/flikzzio/envdiff/v0.2.1/envdiff.py
+curl -O https://raw.githubusercontent.com/flikzzio/envdiff/v0.2.2/envdiff.py
 python envdiff.py .env.example .env
 ```
 
@@ -101,7 +101,7 @@ Warnings go to stderr with the file and line number, never the line or its value
 In a GitHub Actions job, compare two committed files (here `.env.ci` stands for your CI config):
 
 ```yaml
-- run: pip install git+https://github.com/flikzzio/envdiff@v0.2.1
+- run: pip install git+https://github.com/flikzzio/envdiff@v0.2.2
 - run: envdiff .env.example .env.ci
 ```
 
@@ -109,7 +109,7 @@ As a [pre-commit](https://pre-commit.com) hook:
 
 ```yaml
 - repo: https://github.com/flikzzio/envdiff
-  rev: v0.2.1
+  rev: v0.2.2
   hooks:
     - id: envdiff
       args: [.env.example, .env]

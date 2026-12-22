@@ -3,8 +3,8 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "envdiff"
-version = "0.2.1"
+name = "envdiff-keys"
+version = "0.2.2"
 description = "Compare keys between .env and .env.example files; fails in CI when they drift."
 readme = "README.md"
 license = "MIT"

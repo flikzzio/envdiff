@@ -42,7 +42,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: pypi
-      url: https://pypi.org/p/envdiff
+      url: https://pypi.org/p/envdiff-keys
     permissions:
       id-token: write
     steps:
