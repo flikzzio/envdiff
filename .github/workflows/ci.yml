@@ -2,9 +2,10 @@ name: CI
 on: [push, pull_request]
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     strategy:
       matrix:
+        os: [ubuntu-latest, windows-latest]
         python: ["3.10", "3.13"]
     steps:
       - uses: actions/checkout@v4
@@ -12,4 +13,14 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python -m unittest discover -s tests -v
-      - run: pip install . && envdiff --version
+      - run: pip install .
+      - name: Smoke-test the installed entrypoint
+        shell: bash
+        run: |
+          envdiff --version
+          printf 'A=1\nB=1\n' > "$RUNNER_TEMP/base.env"
+          envdiff "$RUNNER_TEMP/base.env" "$RUNNER_TEMP/base.env"
+          code=0
+          printf 'A=1\n' | envdiff "$RUNNER_TEMP/base.env" - > "$RUNNER_TEMP/out.txt" || code=$?
+          test "$code" -eq 1
+          grep -q '^missing: B' "$RUNNER_TEMP/out.txt"
